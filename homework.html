@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2026年度 データサイエンス入門　合同課題（第12・13回）</title><style type="text/css">
+body{max-width:48rem;margin:auto;padding:1rem;font:1rem/1.75 sans-serif;color:#182838;overflow-wrap:anywhere}
+h1,h2,h3,a{color:#125673}h1{font-size:1.6em}h2{border-bottom:2px solid;padding-bottom:.25em}h3{margin-bottom:0}
+strong{display:block;background:#edf6fa;padding:.6em;border-left:4px solid #125673}
+.formula{margin:0;font-family:monospace}
+@page{size:A4;margin:17mm}
+@media print{body{font-size:10pt;line-height:1.45;padding:0}h2,h3{break-after:avoid}h2:nth-of-type(2){break-before:page}p{margin:.4em 0}}
+table{border-collapse:collapse}td,th,span{padding:.35em;border:1px solid #125673}figure{margin:1em 0;background:#edf6fa;padding:1em;break-inside:avoid}div{display:flex;align-items:center;gap:.6em;flex-wrap:wrap}mark{display:block;background:#bde4fa}i{display:inline-block;width:55%;background:linear-gradient(#125673,#125673) center/100% 2px no-repeat;text-indent:17%;color:#125673}.sample{margin:1em 0;break-inside:avoid}.file{border:2px solid #125673;padding:1em}.file h3{border-top:1px solid;padding-top:.4em}.plots{display:flex;flex-wrap:wrap;justify-content:space-around;gap:.6em;text-align:center}.file svg{width:5em;height:2em;vertical-align:middle;margin-right:.5em}.plots svg{display:block;margin:auto}figcaption{font-weight:bold;color:#125673}</style></head><body><h1>2026年度 データサイエンス入門　合同課題（第12・13回）</h1>
+<p>Part A と Part B を1つの PDF にまとめ、UNIPA に提出します。複数ページ可。</p>
+<p><strong>【両方必須】共通締切　2027年1月12日 23:59</strong></p>
+<p><strong>① PDFレポート（UNIPAにファイル提出）</strong></p>
+<p><strong>② <a href="https://forms.gle/Kp1GXkF2ercYtDP49">確認問題（Google Formsで回答）</a></strong></p>
+<p>共通の提出期間　2026/12/22 17:00 ～ 2027/01/12 23:59</p>
+<h2>Part A　第12回　数値の分布を読む</h2>
+<strong>【データ】<a href="https://github.com/luka3117/ClassData/releases/download/dse2026-hw12/wk12_homework_data_2026.csv">演習用CSVデータ（ダウンロード）</a></strong>
+<strong>【作業内容】</strong>
+<h3>準備　CSVを取り込む</h3>
+<p>1）上のリンクをクリックし、wk12_homework_data_2026.csv をダウンロードします。</p>
+<p>2）新しい Google スプレッドシート（GSS）を開き、「ファイル」→「インポート」→「アップロード」で保存したCSVを選び、取り込みます。</p>
+<p>3）各列の見出しと、見出しを除いて100行のデータがあることを確認します。</p>
+<h3>1　変数を1つ選ぶ</h3>
+<ul>
+<li>このデータは架空のもので、結果を実際の学生に一般化することはできません。</li>
+<li>次の4列から1つ選びます。ID は分析に使いません。</li>
+</ul><table><tr><th>変数名</th><th>意味（単位）</th></tr><tr><th scope="row">SleepHours</th><td>睡眠時間（時間）</td></tr><tr><th scope="row">StudyTime</th><td>自主学習時間（時間）</td></tr><tr><th scope="row">SmartphoneHours</th><td>スマートフォン利用時間（時間）</td></tr><tr><th scope="row">FatigueScore</th><td>疲労度を数値化した指標（点）</td></tr></table>
+<h3>2　<a href="https://www.desmos.com/calculator?lang=ja">Desmos（日本語版）</a>で表を作る</h3>
+<ol>
+<li>GSS で見出しを確認し、選んだ列の数値だけを選択します（SleepHours が B1 なら B2:B101）。Windows は Ctrl+C、Mac は Command+C でコピーします。</li>
+<li>Desmos の空の式の行をクリックし、Ctrl+V（Mac は Command+V）で貼り付けます。</li>
+<li>列名を変更する必要はありません。貼り付けたデータがどの変数かを覚えておきましょう。以下の x_1 は例です。実際の列名に読み替えてください。</li>
+</ol>
+<figure><figcaption>操作イメージ（数値は例）</figcaption><div><span>B1 SleepHours<br><mark>6.5<br>7.2<br>…</mark></span> Ctrl+C → <span>空の式の行　＿</span> Ctrl+V → <span>x_1<br>6.5<br>7.2<br>…</span></div></figure>
+<h3>3　基本統計量8項目を表にする</h3>
+<p>Desmos と GSS のどちらか一方で計算します。例は StudyTime（元の列順なら C2:C101）です。x_1 は実際のリスト名に、C2:C101 は選んだ列の数値範囲に置き換えます。</p>
+<section style="overflow-x:auto"><table><tr><th>項目</th><th>Desmos の式</th><th>GSS の数式</th></tr><tr><td>データ数</td><td>count(x_1)</td><td>=COUNT(C2:C101)</td></tr><tr><td>平均値</td><td>mean(x_1)</td><td>=AVERAGE(C2:C101)</td></tr><tr><td>中央値</td><td>median(x_1)</td><td>=MEDIAN(C2:C101)</td></tr><tr><td>標本標準偏差</td><td>stdev(x_1)</td><td>=STDEV.S(C2:C101)</td></tr><tr><td>最小値</td><td>min(x_1)</td><td>=MIN(C2:C101)</td></tr><tr><td>最大値</td><td>max(x_1)</td><td>=MAX(C2:C101)</td></tr><tr><td>第1四分位数</td><td>quartile(x_1,1)</td><td>=QUARTILE(C2:C101,1)</td></tr><tr><td>第3四分位数</td><td>quartile(x_1,3)</td><td>=QUARTILE(C2:C101,3)</td></tr></table></section>
+<p>Desmos の stdev は標本標準偏差です。母標準偏差を求める stdevp は使いません。四分位数は計算方法により少し異なる場合があります。どちらの結果でもよく、比較は不要です。</p>
+<p>任意で stats(x_1) を使うと、データ数・平均値・中央値・標本標準偏差が表示されます。開閉メニューで五数要約（最小値・第1四分位数・中央値・第3四分位数・最大値）も確認できます。</p>
+<h3>Desmos の計算例（課題とは無関係の架空の値）</h3>
+<section style="overflow-x:auto"><table><tr><th>表の列 x_1</th><th>式と結果</th></tr><tr><td>2</td><td>count(x_1)=5</td></tr><tr><td>3</td><td>mean(x_1)=4</td></tr><tr><td>4</td><td>median(x_1)=4</td></tr><tr><td>5</td><td>max(x_1)=6</td></tr><tr><td>6</td><td></td></tr></table></section>
+<h3>提出用の表の例　変数名 StudyTime　単位 時間（データ数は件）</h3>
+<p>選んだ変数名と単位を記し、結果の欄に計算値を入れます。</p>
+<section style="overflow-x:auto"><table><tr><th>項目</th><th>結果</th></tr><tr><td>データ数</td><td>　　　　　</td></tr><tr><td>平均値</td><td>　　　　　</td></tr><tr><td>中央値</td><td>　　　　　</td></tr><tr><td>標本標準偏差</td><td>　　　　　</td></tr><tr><td>最小値</td><td>　　　　　</td></tr><tr><td>最大値</td><td>　　　　　</td></tr><tr><td>第1四分位数</td><td>　　　　　</td></tr><tr><td>第3四分位数</td><td>　　　　　</td></tr></table></section>
+<h3>4　スライダーで階級幅を変える</h3>
+<ol>
+<li>階級幅を表す変数を設定します。ここでは例として w を使います。新しい式の行に w=1 と入力し、案内に従ってスライダーを追加します。次の行に histogram(x_1,w) と入力します。別の変数名を使う場合は両方の式で統一します。</li>
+<li>スライダーの端の数値をクリックし、最小値を正にします。時間なら最小 0.1、最大 5、刻み 0.1 が一例です。疲労度なら必要に応じて上限を広げます。</li>
+<li>つまみをドラッグして異なる正の幅を2つ試します（時間なら 0.5 と 1 など）。横軸の範囲は同じにし、各幅を記録してスクリーンショットを1枚ずつ撮ります。元のデータは変わりません。</li>
+<li>別の行に boxplot(x_1) と入力します。図が重なったら式の左のアイコンで表示を切り替え、箱ひげ図だけのスクリーンショットも撮ります。</li>
+</ol>
+<figure><figcaption>操作イメージ　階級幅 w = 1（刻み 0.1）</figcaption>0.1 <i aria-hidden="true">●</i> 5</figure>
+<aside><p>【確認問題 Q3 のヒント】Q3・Q4 の結果はレポートに記載不要です。Desmos の初期設定は中央揃えです。Bin Alignment は Left（左揃え）、棒の高さは Count（度数）を選びます。左揃えでは階級幅の倍数が境界です（幅1なら4～5、5～6、幅2なら4～6、6～8。下端を含み、上端は含みません）。SleepHours のスライダーを幅1と2に切り替え、それぞれ一番高い棒の区間と度数を読み取ります。レポートの階級幅は1と2に限りません。</p><p>【確認問題 Q4 のヒント】GoogleスプレッドシートまたはDesmosで計算して構いません。9.3のデータ1件を12.3に変更した場合の平均値と中央値を確認してください。</p></aside>
+<h3>5　Desmosのグラフ共有URLを取得する</h3>
+<ol>
+<li>GSS の共有URLは不要です。Desmos で表・スライダー・式を残したまま、Share（共有）アイコンをクリックします。</li>
+<li>Share a Snapshot（スナップショットを共有。表記は変わる場合があります）で、アカウントに保存せず今の状態の固定リンクを作れます。ログイン中は Save and Share This Graph も使えます。</li>
+<li>URL をコピーして GSS の提出用シートに貼り、新しいタブで開けるか確認します。別々に作った図は各 URL を載せ、PDF でも全文が読めてクリックできるか確認します。</li>
+</ol>
+<h3>6　考察を書く（日本語で200字以上）</h3>
+<ul>
+<li>数値と図から、分布の中心、散らばり、偏り、外れ値の候補を説明します。</li>
+<li>棒を細くしたときと太くしたとき、データの集まり方がどう違って見えますか。どちらが特徴をつかみやすいですか。理由も書きましょう。</li>
+</ul>
+<strong>【提出チェックリスト】</strong>
+<ul>
+<li>変数名・単位と基本統計量8項目の表</li>
+<li>ヒストグラム2枚と各階級幅、箱ひげ図1枚</li>
+<li>クリックできる Desmos 共有 URL、考察（200字以上）</li>
+</ul>
+<h2>Part B　第13回　大学入試の合格率を比べる</h2>
+<strong>【データ】<a href="https://docs.google.com/spreadsheets/d/1tjee20HOOU-fF_qb8u_djMLVHmoTL4oo-PRoJKsDSGs/edit?usp=sharing">演習用Googleスプレッドシート（動画講義と同じデータ）</a></strong>
+<strong>【作業内容】</strong>
+<h3>1　全体で集計する（性別 × 合否）</h3>
+<ul>
+<li>配布スプレッドシートを開き、「ファイル」→「コピーを作成」で自分の Google ドライブに保存します。配布元は編集せず、コピー内の Wk13DataEduPass シートで分析します。</li>
+<li>コピーでピボットテーブルを作ります。行は「性別」、列は「合否」、値は「人数」（合計）です。</li>
+<li>表示を「行に対する割合」に変え、「合格」列で男女の合格率を比べます。</li>
+<li>フィルタをかける前に全体の表を値としてコピーし、合格率の棒グラフを作ります。</li>
+</ul>
+<h3>2　学科別に集計する</h3>
+<ul>
+<li>手順1のピボットテーブルのフィルタに「学科」を追加し、1学科ずつ切り替えます。</li>
+<li>各学科の男女の合格率を1つの比較表に記録します。1行に1学科を入れます。</li>
+<li>比較表から男女の棒を学科ごとに並べた集合棒グラフを作ります。</li>
+<li>女性の合格率は男性より高いですか、低いですか。どの学科でも同じ傾向ですか。</li>
+</ul>
+<h3>3　考察を書く（日本語で200字以上）</h3>
+<ul>
+<li>全体と学科別で、男女の差の見え方がどう変わるかを整理します。</li>
+<li>数値から読み取れる事実と、差が生じる理由についての仮説を分けて書きます。</li>
+<li>この比較だけで因果関係や差別の有無を断定することはできません。</li>
+</ul>
+<strong>【提出チェックリスト】</strong>
+<ul>
+<li>全体の表（行に対する割合）と男女の合格率の棒グラフ</li>
+<li>全学科の比較表と集合棒グラフ</li>
+<li>考察（200字以上）</li>
+</ul>
+<h2>提出方法</h2>
+<p>Google スプレッドシートに提出用のシートを1枚追加します（例：HW12_13_提出用）。</p>
+<ul>
+<li><a href="https://closuppo.com/spreadsheet-add/">新しいシートの追加方法（参考）</a></li>
+<li>下の構成例に沿って、Desmos の図のスクリーンショット3枚と各回の表・グラフ、考察をまとめます。</li>
+</ul>
+<strong>【PDF 保存手順】</strong>
+<h3>1　提出用シートを開き、「ファイル」→「ダウンロード」→「PDF」を選びます。</h3>
+<h3>2　印刷範囲を「現在のシート」にします。</h3>
+<h3>3　レイアウトを「縦」にし、必要に応じて調整します。</h3>
+<h3>4　拡大縮小を「幅に合わせる」などに設定し、文字や図が切れていないか確認します。</h3>
+<h3>5　「エクスポート」を選びます。</h3>
+<h3>6　ファイル名を HW12_13_学籍番号_氏名.pdf に変更します。</h3>
+<ul>
+<li>学籍番号と氏名は自分のものに置き換えます。</li>
+<li>PDF 内の共有 URL から教員が図を閲覧できることを確認します。</li>
+</ul>
+<figure class="sample">
+<figcaption>提出するPDFの構成例（模式図）</figcaption>
+<div class="file"><b>HW12_13_学籍番号_氏名.pdf</b><br>学籍番号：………　氏名：………
+<h3>Part A　第12回</h3>
+<p>選んだ変数：………　<svg aria-hidden="true" viewBox="0 0 80 32" fill="#125673"><path fill="#d4eaf2" d="M2 2h76v9H2z"/><path fill="none" stroke="#125673" d="M2 2H78V30H2Z M2 11H78M2 21H78M27 2V30M53 2V30"/></svg>基本統計量の表</p>
+<div class="plots"><div><svg aria-hidden="true" viewBox="0 0 80 32" fill="#125673"><rect x="0" y="23" width="13" height="8" opacity="1"/><rect x="13" y="13" width="13" height="18" opacity="1"/><rect x="26" y="2" width="13" height="29" opacity="1"/><rect x="39" y="9" width="13" height="22" opacity="1"/><rect x="52" y="19" width="13" height="12" opacity="1"/><rect x="65" y="25" width="13" height="6" opacity="1"/></svg>ヒストグラム（階級幅：…）</div>
+<div><svg aria-hidden="true" viewBox="0 0 80 32" fill="#125673"><rect x="0" y="17" width="26" height="14" opacity="1"/><rect x="26" y="5" width="26" height="26" opacity="1"/><rect x="52" y="21" width="26" height="10" opacity="1"/></svg>ヒストグラム（階級幅：…）</div>
+<div><svg aria-hidden="true" viewBox="0 0 80 32" fill="#125673"><path stroke="#125673" stroke-width="2" fill="none" d="M3 8V24M3 16H19M19 5H55V27H19ZM35 5V27M55 16H76M76 8V24"/></svg>箱ひげ図</div></div>
+<p>Desmos 共有URL：………</p>考察（200字以上）
+<h3>Part B　第13回</h3>
+<p><svg aria-hidden="true" viewBox="0 0 80 32" fill="#125673"><path fill="#d4eaf2" d="M2 2h76v9H2z"/><path fill="none" stroke="#125673" d="M2 2H78V30H2Z M2 11H78M2 21H78M27 2V30M53 2V30"/></svg>全体のピボットテーブル　<svg aria-hidden="true" viewBox="0 0 80 32" fill="#125673"><rect x="0" y="7" width="21" height="24" opacity="1"/><rect x="33" y="15" width="21" height="16" opacity="1"/></svg>全体の棒グラフ</p>
+<p><svg aria-hidden="true" viewBox="0 0 80 32" fill="#125673"><path fill="#d4eaf2" d="M2 2h76v9H2z"/><path fill="none" stroke="#125673" d="M2 2H78V30H2Z M2 11H78M2 21H78M27 2V30M53 2V30"/></svg>全学科の比較表　<svg aria-hidden="true" viewBox="0 0 80 32" fill="#125673"><rect x="0" y="16" width="10" height="15" opacity="1"/><rect x="10" y="8" width="10" height="23" opacity="0.45"/><rect x="28" y="3" width="10" height="28" opacity="1"/><rect x="38" y="13" width="10" height="18" opacity="0.45"/><rect x="56" y="19" width="10" height="12" opacity="1"/><rect x="66" y="11" width="10" height="20" opacity="0.45"/></svg>全学科の集合棒グラフ</p>
+考察（200字以上）</div>
+<strong>UNIPAにPDFファイル1つを提出（複数ページ可）</strong>
+</figure>
+<p>別途　<a href="https://forms.gle/Kp1GXkF2ercYtDP49">Google Formsの確認問題に回答</a></p>
+<strong>【その他】</strong>
+<ul>
+<li>レポートの考察では、正解は1つではありません。分析結果を根拠に、自分の言葉で説明してください。</li>
+<li>操作や用語は ChatGPT などで調べても構いません。</li>
+</ul></body></html>
